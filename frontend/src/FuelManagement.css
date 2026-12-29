@@ -1,0 +1,198 @@
+
+.fuel-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.fuel-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.fuel-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e9edf3;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(20, 35, 60, 0.035);
+}
+
+.fuel-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  font-size: 19px;
+}
+
+.fuel-orange { background: #fff0df; }
+.fuel-green { background: #e6f8ed; }
+.fuel-blue { background: #e8f1ff; }
+.fuel-purple { background: #f1eaff; }
+
+.fuel-stat-card p {
+  margin: 0 0 5px;
+  color: #758095;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.fuel-stat-card strong {
+  color: #17243a;
+  font-size: 18px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.fuel-form-panel,
+.fuel-breakdown-panel,
+.fuel-history-panel {
+  min-width: 0;
+}
+
+.fuel-entry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.fuel-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fuel-form-grid .admin-form-group,
+.fuel-notes-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fuel-form-grid label,
+.fuel-notes-field label {
+  color: #354158;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fuel-form-grid input,
+.fuel-form-grid select,
+.fuel-notes-field textarea {
+  width: 100%;
+  min-height: 39px;
+  padding: 9px 11px;
+  border: 1px solid #dce2eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #253149;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fuel-form-grid input:focus,
+.fuel-form-grid select:focus,
+.fuel-notes-field textarea:focus {
+  border-color: #f28b35;
+  box-shadow: 0 0 0 3px rgba(242, 139, 53, 0.12);
+}
+
+.fuel-notes-field textarea {
+  resize: vertical;
+}
+
+.fuel-checkbox-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 11px 13px;
+  border-radius: 9px;
+  background: #f7f9fc;
+}
+
+.fuel-checkbox-row label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #344158;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fuel-checkbox-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: #ed8732;
+}
+
+.fuel-checkbox-row small {
+  padding-left: 25px;
+  color: #778196;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.fuel-submit-button {
+  align-self: flex-start;
+  min-width: 165px;
+  padding: 10px 16px;
+  font-size: 13px;
+}
+
+.fuel-empty-notice {
+  padding: 11px 13px;
+  border-radius: 8px;
+  background: #fff5e9;
+  color: #995b20;
+  font-size: 12px;
+}
+
+.fuel-breakdown-panel .user-table-wrap,
+.fuel-history-panel .user-table-wrap {
+  overflow-x: auto;
+}
+
+.fuel-page .user-table {
+  min-width: 720px;
+}
+
+.fuel-page .panel-heading {
+  margin-bottom: 14px;
+}
+
+@media (max-width: 1100px) {
+  .fuel-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .fuel-stat-grid,
+  .fuel-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fuel-stat-card {
+    padding: 14px;
+  }
+
+  .fuel-stat-card strong {
+    font-size: 17px;
+  }
+
+  .fuel-submit-button {
+    width: 100%;
+  }
+}

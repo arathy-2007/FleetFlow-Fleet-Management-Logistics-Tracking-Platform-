@@ -1,0 +1,129 @@
+.account-page {
+  max-width: 1180px;
+}
+
+.account-intro {
+  align-items: center;
+}
+
+.account-role-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 7px 13px;
+  color: #b95f20;
+  background: #fff3e9;
+  border: 1px solid #f7ddc8;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+
+.account-panel {
+  min-width: 0;
+  padding: 24px;
+}
+
+.account-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 23px;
+}
+
+.account-panel-icon {
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  background: #fff1e6;
+  border-radius: 11px;
+  font-size: 18px;
+}
+
+.account-lock-icon {
+  background: #edf4fb;
+}
+
+.account-panel-heading h3 {
+  margin: 1px 0 5px;
+  color: #203858;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.account-panel-heading p {
+  margin: 0;
+  color: #7b899a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+}
+
+.account-form label {
+  margin-top: 7px;
+  color: #465970;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.account-form input {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  color: #26384d;
+  background: #fff;
+  border: 1px solid #dfe6ee;
+  border-radius: 8px;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.account-form input[readonly] {
+  color: #718096;
+  background: #f7f9fb;
+  cursor: default;
+}
+
+.account-password-hint {
+  margin: 0;
+  color: #8793a2;
+  font-size: 11px;
+}
+
+.account-submit {
+  align-self: flex-start;
+  min-width: 165px;
+  margin-top: 15px;
+}
+
+@media (max-width: 850px) {
+  .account-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .account-panel {
+    padding: 18px;
+  }
+  .account-intro {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

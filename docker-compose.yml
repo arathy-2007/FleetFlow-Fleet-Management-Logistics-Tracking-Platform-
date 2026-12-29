@@ -1,0 +1,52 @@
+
+services:
+  redis:
+    image: redis:7
+    container_name: fleetflow-redis-compose
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: fleetflow-backend:latest
+    container_name: fleetflow-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env.docker
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  celery_worker:
+    image: fleetflow-backend:latest
+    container_name: fleetflow-celery-worker
+    restart: unless-stopped
+    command: celery -A celery_app.celery_app worker --loglevel=info
+    env_file:
+      - ./backend/.env.docker
+    depends_on:
+      redis:
+        condition: service_healthy
+      backend:
+        condition: service_started
+
+  celery_beat:
+    image: fleetflow-backend:latest
+    container_name: fleetflow-celery-beat
+    restart: unless-stopped
+    command: celery -A celery_app.celery_app beat --loglevel=info
+    env_file:
+      - ./backend/.env.docker
+    depends_on:
+      redis:
+        condition: service_healthy
+      backend:
+        condition: service_started

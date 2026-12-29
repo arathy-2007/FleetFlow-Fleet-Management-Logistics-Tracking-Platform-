@@ -1,0 +1,98 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="K2Zl3MpspE0eVvpU9WL3">
+    <mxGraphModel dx="888" dy="567" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2PgAerEfBP1mLcPaiids-11" edge="1" parent="1" source="2PgAerEfBP1mLcPaiids-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;startArrow=classic;startFill=1;" target="2PgAerEfBP1mLcPaiids-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2PgAerEfBP1mLcPaiids-13" connectable="0" parent="2PgAerEfBP1mLcPaiids-11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;&lt;font face=&quot;Helvetica&quot;&gt;   HTTP / REST API&lt;/font&gt;&lt;br&gt;&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0587" y="1" as="geometry">
+            <mxPoint x="-1" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2PgAerEfBP1mLcPaiids-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fontColor=default;fontStyle=0;align=center;verticalAlign=middle;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;&lt;font face=&quot;Helvetica&quot;&gt;FRONTEND&lt;br&gt;&lt;br&gt;React.js&lt;br&gt;&lt;br&gt;(User Interface)&lt;/font&gt;&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="90" width="210" x="730" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="2PgAerEfBP1mLcPaiids-15" edge="1" parent="1" source="2PgAerEfBP1mLcPaiids-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;startArrow=classic;startFill=1;" target="2PgAerEfBP1mLcPaiids-14" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2PgAerEfBP1mLcPaiids-32" connectable="0" parent="2PgAerEfBP1mLcPaiids-15" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="Tracking Data &amp;amp; Events" vertex="1">
+          <mxGeometry relative="1" x="0.0213" y="-2" as="geometry">
+            <mxPoint x="2" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2PgAerEfBP1mLcPaiids-37" edge="1" parent="1" source="2PgAerEfBP1mLcPaiids-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;startArrow=classic;startFill=1;" target="2PgAerEfBP1mLcPaiids-17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2PgAerEfBP1mLcPaiids-38" connectable="0" parent="2PgAerEfBP1mLcPaiids-37" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="External API Communication" vertex="1">
+          <mxGeometry relative="1" x="0.0488" y="1" as="geometry">
+            <mxPoint x="-4" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2PgAerEfBP1mLcPaiids-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;p&gt;BACKEND SERVICES LAYER&lt;/p&gt;&lt;p&gt;User Service&lt;/p&gt;&lt;p&gt;Fleet Service&lt;/p&gt;&lt;p&gt;Driver Service&lt;/p&gt;&lt;p&gt;Shipment Service&lt;/p&gt;&lt;p&gt;Route Service&lt;/p&gt;&lt;p&gt;Maintenance Service&lt;/p&gt;&lt;p&gt;Analytics Service&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="220" width="210" x="730" y="583" as="geometry" />
+        </mxCell>
+        <mxCell id="2PgAerEfBP1mLcPaiids-8" edge="1" parent="1" source="2PgAerEfBP1mLcPaiids-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;startArrow=classic;startFill=1;" target="2PgAerEfBP1mLcPaiids-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2PgAerEfBP1mLcPaiids-29" connectable="0" parent="2PgAerEfBP1mLcPaiids-8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="User Interaction" vertex="1">
+          <mxGeometry relative="1" x="-0.0485" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2PgAerEfBP1mLcPaiids-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;USERS&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;Admin / Driver&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="210" x="730" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="2PgAerEfBP1mLcPaiids-12" edge="1" parent="1" source="2PgAerEfBP1mLcPaiids-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;startArrow=classic;startFill=1;" target="2PgAerEfBP1mLcPaiids-6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2PgAerEfBP1mLcPaiids-31" connectable="0" parent="2PgAerEfBP1mLcPaiids-12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="API Requests" vertex="1">
+          <mxGeometry relative="1" x="-0.012" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2PgAerEfBP1mLcPaiids-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;p&gt;API GATEWAY LAYER&lt;/p&gt;&lt;p&gt;Routing&lt;/p&gt;&lt;p&gt;Authentication &amp;amp; Authorization&lt;/p&gt;&lt;p&gt;Request Filtering&lt;/p&gt;&lt;p&gt;Rate Limiting&lt;/p&gt;&lt;p&gt;Load Balancing&lt;/p&gt;&lt;p&gt;Security&lt;/p&gt;" vertex="1">
+          <mxGeometry height="190" width="210" x="730" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="2PgAerEfBP1mLcPaiids-28" edge="1" parent="1" source="2PgAerEfBP1mLcPaiids-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;startArrow=classic;startFill=1;" target="2PgAerEfBP1mLcPaiids-26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2PgAerEfBP1mLcPaiids-34" connectable="0" parent="2PgAerEfBP1mLcPaiids-28" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="Location Data" vertex="1">
+          <mxGeometry relative="1" x="0.256" y="1" as="geometry">
+            <mxPoint x="103" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2PgAerEfBP1mLcPaiids-14" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;p&gt;TRACKING ENGINE LAYER&lt;/p&gt;&lt;p&gt;Real-Time Location Processing&lt;/p&gt;&lt;p&gt;Geofencing&lt;/p&gt;&lt;p&gt;Movement Analytics&lt;/p&gt;&lt;p&gt;Event Detection&lt;/p&gt;" vertex="1">
+          <mxGeometry height="130" width="210" x="730" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="2PgAerEfBP1mLcPaiids-18" edge="1" parent="1" source="2PgAerEfBP1mLcPaiids-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;startArrow=classic;startFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="2PgAerEfBP1mLcPaiids-14">
+          <mxGeometry relative="1" x="0.1683" as="geometry">
+            <mxPoint x="1270" y="780" as="sourcePoint" />
+            <mxPoint x="940.0000000000002" y="1009" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2PgAerEfBP1mLcPaiids-36" connectable="0" parent="2PgAerEfBP1mLcPaiids-18" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="GPS / IoT Data" vertex="1">
+          <mxGeometry relative="1" x="0.3768" y="-1" as="geometry">
+            <mxPoint x="7" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2PgAerEfBP1mLcPaiids-17" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;EXTERNAL INTEGRATIONS LAYER&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Warehouse System&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Payment Gateway&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Google Maps API&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Traffic API&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;SMS/Email Gateway&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;GPS Trackers&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;IoT Sensors&lt;/div&gt;" vertex="1">
+          <mxGeometry height="233" width="210" x="1130" y="576.5" as="geometry" />
+        </mxCell>
+        <mxCell id="2PgAerEfBP1mLcPaiids-27" edge="1" parent="1" source="2PgAerEfBP1mLcPaiids-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;endArrow=classic;endFill=1;startArrow=classic;startFill=1;" target="2PgAerEfBP1mLcPaiids-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2PgAerEfBP1mLcPaiids-33" connectable="0" parent="2PgAerEfBP1mLcPaiids-27" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="SQL Queries (SQLAlchemy)" vertex="1">
+          <mxGeometry relative="1" x="0.0147" y="-2" as="geometry">
+            <mxPoint y="-2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2PgAerEfBP1mLcPaiids-26" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;DATA &amp;amp; STORAGE LAYER&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;PostgreSQL Database&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;MongoDB&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;InfluxDB (Time-Series)&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Redis Cache&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;File Storage(AWS S3/Azure Blob)&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Analytics Database&lt;/div&gt;" vertex="1">
+          <mxGeometry height="220" width="210" x="330" y="583" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

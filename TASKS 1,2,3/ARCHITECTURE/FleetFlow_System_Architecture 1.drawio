@@ -1,0 +1,41 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="0Cn9uFhvt5c4gWVlFIHU">
+    <mxGraphModel dx="2575" dy="1645" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="y5qj_3nLUPpKoONtIBrz-5" edge="1" parent="1" source="y5qj_3nLUPpKoONtIBrz-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;startArrow=classic;startFill=1;" target="y5qj_3nLUPpKoONtIBrz-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="y5qj_3nLUPpKoONtIBrz-9" connectable="0" parent="y5qj_3nLUPpKoONtIBrz-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;p&gt;&lt;code&gt;HTTP / REST API&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0947" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="y5qj_3nLUPpKoONtIBrz-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;Frontend&lt;br/&gt;React.js&lt;br/&gt;(User Interface)&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="70" width="120" x="350" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="y5qj_3nLUPpKoONtIBrz-7" edge="1" parent="1" source="y5qj_3nLUPpKoONtIBrz-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;startArrow=classic;startFill=1;" target="y5qj_3nLUPpKoONtIBrz-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="y5qj_3nLUPpKoONtIBrz-8" connectable="0" parent="y5qj_3nLUPpKoONtIBrz-7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;p&gt;&lt;code&gt;SQL Queries (SQLAlchemy)&lt;/code&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.191" y="2" as="geometry">
+            <mxPoint x="-2" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="y5qj_3nLUPpKoONtIBrz-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;Backend&lt;/div&gt;&lt;div&gt;Python FastAPI&lt;/div&gt;&lt;div&gt;(Business Logic)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="350" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="y5qj_3nLUPpKoONtIBrz-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;Database&lt;/div&gt;&lt;div&gt;PostgreSQL&lt;/div&gt;&lt;div&gt;(Data Storage)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="350" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="y5qj_3nLUPpKoONtIBrz-11" edge="1" parent="1" source="y5qj_3nLUPpKoONtIBrz-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;" target="y5qj_3nLUPpKoONtIBrz-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="y5qj_3nLUPpKoONtIBrz-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;Users&lt;/div&gt;&lt;div&gt;Admin / Driver&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="350" y="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

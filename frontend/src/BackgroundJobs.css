@@ -1,0 +1,261 @@
+
+.background-jobs-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.background-job-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.job-status-card {
+  background: #ffffff;
+  border: 1px solid #e9e9e9;
+  border-radius: 14px;
+  padding: 22px;
+  min-width: 0;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+}
+
+.job-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.job-card-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: #fff2e8;
+  border-radius: 12px;
+  font-size: 20px;
+}
+
+.job-status-card h3 {
+  margin: 0 0 9px;
+  font-size: 17px;
+  color: #252525;
+}
+
+.job-status-card p {
+  margin: 0;
+  color: #777777;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.job-status-good,
+.job-status-running,
+.job-status-bad,
+.job-status-neutral {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border-radius: 20px;
+  padding: 6px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
+  white-space: nowrap;
+}
+
+.job-status-good {
+  color: #16834b;
+  background: #e8f7ef;
+}
+
+.job-status-running {
+  color: #a56808;
+  background: #fff4dc;
+}
+
+.job-status-bad {
+  color: #c33c32;
+  background: #ffeded;
+}
+
+.job-status-neutral {
+  color: #626b78;
+  background: #edf0f4;
+}
+
+.job-total-count {
+  display: block;
+  margin: 0 0 8px;
+  color: #242424;
+  font-size: 30px;
+}
+
+.background-task-panel,
+.background-history-panel {
+  min-width: 0;
+}
+
+.available-task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px;
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+  background: #fffdfb;
+}
+
+.available-task-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+}
+
+.available-task-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #fff0e5;
+  font-size: 22px;
+}
+
+.available-task-info h4 {
+  margin: 0 0 7px;
+  color: #262626;
+  font-size: 16px;
+}
+
+.available-task-info p {
+  margin: 0 0 9px;
+  color: #737373;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.available-task-info code {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: #b85a1b;
+  font-size: 11px;
+}
+
+.run-job-button {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 19px;
+  color: #ffffff;
+  background: #e87528;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.run-job-button:hover:not(:disabled) {
+  background: #cf5e17;
+  transform: translateY(-1px);
+}
+
+.run-job-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.scheduled-task-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  background: #f7f8fa;
+}
+
+.scheduled-task-note > span {
+  color: #e87528;
+  font-size: 18px;
+}
+
+.scheduled-task-note p {
+  margin: 0;
+  color: #656565;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.background-jobs-table {
+  min-width: 850px;
+}
+
+.background-jobs-table td {
+  vertical-align: top;
+}
+
+.job-result-details summary {
+  color: #c56625;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.job-result-details pre {
+  max-width: 280px;
+  max-height: 220px;
+  overflow: auto;
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 7px;
+  background: #f5f6f8;
+  color: #444444;
+  font-size: 11px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.job-result-error {
+  display: block;
+  max-width: 220px;
+  color: #c33c32;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .background-job-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .available-task {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .background-job-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .job-status-card {
+    padding: 18px;
+  }
+
+  .available-task {
+    padding: 15px;
+  }
+
+  .run-job-button {
+    width: 100%;
+  }
+}

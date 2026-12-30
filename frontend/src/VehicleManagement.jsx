@@ -1,5 +1,5 @@
-import { formatDisplayLabel } from "./formatDisplayLabel";
 
+import { formatDisplayLabel } from "./formatDisplayLabel";
 import { useEffect, useState } from "react";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
@@ -330,32 +330,49 @@ function VehicleManagement({ onVehiclesChanged }) {
                 </thead>
 
                 <tbody>
-                  {vehicles.map((vehicle) => (
-                    <tr key={vehicle.vehicle_id}>
-                      <td>
-                        <strong>{vehicle.vehicle_id}</strong>
-                      </td>
-                      <td>
-                        <strong>{vehicle.registration_number}</strong>
-                      </td>
-                      <td>{vehicle.vehicle_type}</td>
-                      <td>{vehicle.capacity}</td>
-                      <td>{vehicle.fuel_type}</td>
-                      <td>{vehicle.assigned_driver || "Unassigned"}</td>
-                      <td>
-                        <span
-                          className={`status-pill ${
-                            vehicle.current_status === "available" ||
-                            vehicle.current_status === "on_trip"
-                              ? "is-active"
-                              : "is-inactive"
-                          }`}
-                        >
-                          {formatDisplayLabel(vehicle.current_status)}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
+                  {vehicles.map((vehicle) => {
+                    const assignedDriver = drivers.find(
+                      (driver) =>
+                        Number(driver.user_id) ===
+                        Number(vehicle.assigned_driver_id)
+                    );
+
+                    const driverName = assignedDriver
+                      ? assignedDriver.full_name
+                      : vehicle.assigned_driver_id
+                        ? `Driver #${vehicle.assigned_driver_id}`
+                        : "Unassigned";
+
+                    return (
+                      <tr key={vehicle.vehicle_id}>
+                        <td>
+                          <strong>{vehicle.vehicle_id}</strong>
+                        </td>
+
+                        <td>
+                          <strong>{vehicle.registration_number}</strong>
+                        </td>
+
+                        <td>{vehicle.vehicle_type}</td>
+                        <td>{vehicle.capacity}</td>
+                        <td>{vehicle.fuel_type}</td>
+                        <td>{driverName}</td>
+
+                        <td>
+                          <span
+                            className={`status-pill ${
+                              vehicle.current_status === "available" ||
+                              vehicle.current_status === "on_trip"
+                                ? "is-active"
+                                : "is-inactive"
+                            }`}
+                          >
+                            {formatDisplayLabel(vehicle.current_status)}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
 

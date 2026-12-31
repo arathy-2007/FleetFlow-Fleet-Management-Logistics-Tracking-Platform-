@@ -81,8 +81,7 @@ function createSimulationPoints(routeCoordinates, maxPoints = 60) {
   return points;
 }
 
-// Fetch JSON with a timeout so an unavailable external service
-// cannot leave the map loading forever.
+// Fetch JSON with a timeout.
 async function fetchJsonWithTimeout(url, timeoutMs = 15000) {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
@@ -110,43 +109,107 @@ async function fetchJsonWithTimeout(url, timeoutMs = 15000) {
   }
 }
 
-async function findLocation(address) {
-  const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(
-    address + ", India"
-  )}&limit=1`;
+// Validate coordinates returned by geocoding services.
+function extractCoordinates(result, provider) {
+  let latitude;
+  let longitude;
 
-  let data;
+  if (provider === "photon") {
+    const coordinates = result?.geometry?.coordinates;
 
-  try {
-    data = await fetchJsonWithTimeout(url, 15000);
-  } catch (err) {
-    throw new Error(
-      `Could not search for "${address}": ${err.message}`
-    );
+    if (!Array.isArray(coordinates) || coordinates.length < 2) {
+      return null;
+    }
+
+    longitude = Number(coordinates[0]);
+    latitude = Number(coordinates[1]);
+  } else {
+    latitude = Number(result?.lat);
+    longitude = Number(result?.lon);
   }
-
-  if (!data.features || data.features.length === 0) {
-    throw new Error(
-      `Location not found: ${address}. Please use a more specific address.`
-    );
-  }
-
-  const coordinates = data.features[0]?.geometry?.coordinates;
 
   if (
-    !Array.isArray(coordinates) ||
-    coordinates.length < 2 ||
-    !Number.isFinite(coordinates[0]) ||
-    !Number.isFinite(coordinates[1])
+    !Number.isFinite(latitude) ||
+    !Number.isFinite(longitude) ||
+    latitude < -90 ||
+    latitude > 90 ||
+    longitude < -180 ||
+    longitude > 180
   ) {
-    throw new Error(
-      `The location service returned invalid coordinates for: ${address}`
+    return null;
+  }
+
+  return [latitude, longitude];
+}
+
+// Find a location using Photon first and Nominatim as a fallback.
+async function findLocation(address) {
+  if (!address || !address.trim()) {
+    throw new Error("A valid location address is required.");
+  }
+
+  const query = `${address.trim()}, India`;
+
+  // First provider: Photon.
+  try {
+    const photonUrl =
+      `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=1`;
+
+    const photonData = await fetchJsonWithTimeout(photonUrl, 8000);
+
+    const photonCoordinates = extractCoordinates(
+      photonData.features?.[0],
+      "photon"
+    );
+
+    if (photonCoordinates) {
+      console.log("Location found using Photon:", address);
+      return photonCoordinates;
+    }
+  } catch (err) {
+    console.warn(
+      `Photon geocoding failed for "${address}". Trying fallback.`,
+      err.message
     );
   }
 
-  const [longitude, latitude] = coordinates;
+  // Second provider: OpenStreetMap Nominatim.
+  try {
+    // Avoid sending rapid consecutive requests to the public service.
+    await new Promise((resolve) => setTimeout(resolve, 1100));
 
-  return [latitude, longitude];
+    const nominatimUrl =
+      `https://nominatim.openstreetmap.org/search?format=jsonv2` +
+      `&limit=1&countrycodes=in&q=${encodeURIComponent(query)}`;
+
+    const nominatimData = await fetchJsonWithTimeout(
+      nominatimUrl,
+      12000
+    );
+
+    if (Array.isArray(nominatimData) && nominatimData.length > 0) {
+      const nominatimCoordinates = extractCoordinates(
+        nominatimData[0],
+        "nominatim"
+      );
+
+      if (nominatimCoordinates) {
+        console.log("Location found using Nominatim:", address);
+        return nominatimCoordinates;
+      }
+    }
+
+    throw new Error("No matching location was found.");
+  } catch (err) {
+    console.error(
+      `Both geocoding services failed for "${address}".`,
+      err
+    );
+
+    throw new Error(
+      `Could not locate "${address}". Both map search services failed. ${err.message}`
+    );
+  }
 }
 
 function ShipmentMap({
@@ -169,12 +232,12 @@ function ShipmentMap({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // ETA state
+  // ETA state.
   const [etaSaving, setEtaSaving] = useState(false);
   const [etaError, setEtaError] = useState("");
   const [etaSuccess, setEtaSuccess] = useState("");
 
-  // WebSocket state
+  // WebSocket state.
   const socketRef = useRef(null);
   const [socketConnected, setSocketConnected] = useState(false);
   const [liveLocation, setLiveLocation] = useState(null);
@@ -194,6 +257,9 @@ function ShipmentMap({
 
       try {
         const pickup = await findLocation(pickupAddress);
+
+        if (cancelled) return;
+
         const delivery = await findLocation(deliveryAddress);
 
         if (cancelled) return;
@@ -278,11 +344,7 @@ function ShipmentMap({
     socketRef.current = socket;
 
     socket.onopen = () => {
-      console.log(
-        "WebSocket connected for shipment:",
-        shipmentId
-      );
-
+      console.log("WebSocket connected for shipment:", shipmentId);
       setSocketConnected(true);
     };
 
@@ -384,7 +446,7 @@ function ShipmentMap({
         type: "location",
         latitude: vehiclePosition[0],
         longitude: vehiclePosition[1],
-        progress: progress,
+        progress,
       })
     );
   }, [vehiclePosition, progress, socketConnected]);
@@ -402,12 +464,13 @@ function ShipmentMap({
     return <p>Finding locations and calculating routes...</p>;
   }
 
-  if (locations.length === 0) {
+  if (locations.length === 0 || routes.length === 0) {
     return (
       <div className="shipment-map-error" role="alert">
         <p>{error || "Unable to load the shipment map."}</p>
         <p>
-          Please check your internet connection and try opening this page again.
+          The location or routing service could not complete the request.
+          Please try again later.
         </p>
       </div>
     );

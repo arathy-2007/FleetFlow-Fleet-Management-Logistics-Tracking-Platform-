@@ -30,7 +30,7 @@ ROLE_PERMISSIONS = {
         "fleet:read",
         "drivers:read",
         "shipments:read", "shipments:manage",
-        "trips:read", "trips:assign",
+        "trips:read", "trips:assign", "trips:update_assigned",
         "analytics:read", "reports:read",
     },
 

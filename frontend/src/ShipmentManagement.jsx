@@ -7,8 +7,8 @@ const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 const allowedTransitions = {
   created: ["assigned", "cancelled"],
   assigned: ["in_transit", "cancelled"],
-  in_transit: ["delayed", "delivered"],
-  delayed: ["in_transit", "cancelled"],
+  in_transit: ["delayed", "delivered", "cancelled"],
+  delayed: ["in_transit", "delivered", "cancelled"],
   delivered: [],
   cancelled: [],
 };
@@ -45,9 +45,25 @@ function ShipmentManagement({ onNavigateToTracking }) {
       letter.toUpperCase()
     );
 
+  // Display timestamps in DD/MM/YYYY format and Indian Standard Time.
   const formatDate = (date) => {
     if (!date) return "Not specified";
-    return new Date(date).toLocaleString();
+
+    const parsedDate = new Date(date);
+
+    if (Number.isNaN(parsedDate.getTime())) {
+      return "Not available";
+    }
+
+    return parsedDate.toLocaleString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    });
   };
 
   const fetchShipments = async () => {
@@ -97,7 +113,9 @@ function ShipmentManagement({ onNavigateToTracking }) {
 
     const payload = {
       ...formData,
-      estimated_delivery_at: formData.estimated_delivery_at || null,
+      estimated_delivery_at: formData.estimated_delivery_at
+        ? new Date(formData.estimated_delivery_at).toISOString()
+        : null,
     };
 
     try {
@@ -164,7 +182,10 @@ function ShipmentManagement({ onNavigateToTracking }) {
   };
 
   const viewTracking = async (shipmentId) => {
-    const shipment = shipments.find((item) => item.shipment_id === shipmentId);
+    const shipment = shipments.find(
+      (item) => item.shipment_id === shipmentId
+    );
+
     if (!shipment) {
       setHistoryError("Shipment details could not be found.");
       return;
@@ -172,36 +193,72 @@ function ShipmentManagement({ onNavigateToTracking }) {
 
     setHistoryError("");
     setHistoryLoading(true);
+
     let departureAt = null;
     let history = [];
 
     try {
-      const tripResponse = await fetch(`${API_URL}/trips/`, { headers: getHeaders() });
+      const tripResponse = await fetch(`${API_URL}/trips/`, {
+        headers: getHeaders(),
+      });
+
       if (tripResponse.ok) {
         const trips = await tripResponse.json();
+
         const matchingTrips = trips
-          .filter((trip) => trip.shipment_id === shipmentId && ["scheduled", "in_progress"].includes(trip.status))
-          .sort((a, b) => new Date(a.scheduled_start) - new Date(b.scheduled_start));
+          .filter(
+            (trip) =>
+              trip.shipment_id === shipmentId &&
+              ["scheduled", "in_progress"].includes(trip.status)
+          )
+          .sort(
+            (a, b) =>
+              new Date(a.scheduled_start) -
+              new Date(b.scheduled_start)
+          );
+
         if (matchingTrips.length > 0) {
           const trip = matchingTrips[0];
-          departureAt = trip.status === "scheduled" ? trip.scheduled_start : new Date().toISOString();
+
+          departureAt =
+            trip.status === "scheduled"
+              ? trip.scheduled_start
+              : new Date().toISOString();
         }
       }
 
-      const response = await fetch(`${API_URL}/shipments/${shipmentId}/history`, { headers: getHeaders() });
+      const response = await fetch(
+        `${API_URL}/shipments/${shipmentId}/history`,
+        {
+          headers: getHeaders(),
+        }
+      );
+
       const data = await response.json();
-      if (!response.ok) throw new Error(data.detail || "Could not load tracking history.");
+
+      if (!response.ok) {
+        throw new Error(
+          data.detail || "Could not load tracking history."
+        );
+      }
+
       history = data;
 
       if (onNavigateToTracking) {
-        onNavigateToTracking({ shipment, trackingHistory: history, tripDepartureAt: departureAt });
+        onNavigateToTracking({
+          shipment,
+          trackingHistory: history,
+          tripDepartureAt: departureAt,
+        });
       } else {
         setSelectedShipment(shipment);
         setTrackingHistory(history);
         setTripDepartureAt(departureAt);
       }
     } catch (err) {
-      setHistoryError(err.message || "Unable to load tracking information.");
+      setHistoryError(
+        err.message || "Unable to load tracking information."
+      );
     } finally {
       setHistoryLoading(false);
     }
@@ -217,6 +274,7 @@ function ShipmentManagement({ onNavigateToTracking }) {
     );
 
     setSelectedShipment(updatedShipment);
+
     setSuccess(
       `ETA saved for Shipment #${updatedShipment.shipment_id}.`
     );

@@ -62,7 +62,10 @@ def schedule_trip(
             db=db,
             driver_id=trip.driver_id,
             activity_type="trip_assigned",
-            description=f"Trip #{trip.trip_id} was assigned to driver #{trip.driver_id}.",
+            description=(
+                f"Trip #{trip.trip_id} was assigned "
+                f"to driver #{trip.driver_id}."
+            ),
             performed_by_user_id=current_user.user_id,
             trip_id=trip.trip_id
         )
@@ -165,7 +168,8 @@ def change_trip_status(
         updated_trip = crud.update_trip_status(
             db,
             trip,
-            status_data.status
+            status_data.status,
+            current_user.user_id
         )
 
         activity_types = {
@@ -181,7 +185,10 @@ def change_trip_status(
                 db=db,
                 driver_id=driver_id,
                 activity_type=activity_type,
-                description=f"Trip #{trip_id} status changed from {previous_status} to {status_data.status}.",
+                description=(
+                    f"Trip #{trip_id} status changed from "
+                    f"{previous_status} to {status_data.status}."
+                ),
                 performed_by_user_id=current_user.user_id,
                 trip_id=trip_id
             )
@@ -229,7 +236,11 @@ def reassign_trip_driver(
                 db=db,
                 driver_id=previous_driver_id,
                 activity_type="trip_reassigned",
-                description=f"Trip #{trip_id} was reassigned from driver #{previous_driver_id} to driver #{updated_trip.driver_id}.",
+                description=(
+                    f"Trip #{trip_id} was reassigned from "
+                    f"driver #{previous_driver_id} to "
+                    f"driver #{updated_trip.driver_id}."
+                ),
                 performed_by_user_id=current_user.user_id,
                 trip_id=trip_id
             )
@@ -238,7 +249,10 @@ def reassign_trip_driver(
                 db=db,
                 driver_id=updated_trip.driver_id,
                 activity_type="trip_assigned",
-                description=f"Trip #{trip_id} was assigned to driver #{updated_trip.driver_id}.",
+                description=(
+                    f"Trip #{trip_id} was assigned to "
+                    f"driver #{updated_trip.driver_id}."
+                ),
                 performed_by_user_id=current_user.user_id,
                 trip_id=trip_id
             )

@@ -245,14 +245,14 @@ def update_shipment_status(
         "created": ["assigned", "cancelled"],
         "assigned": ["in_transit", "cancelled"],
         "in_transit": ["delayed", "delivered"],
-        "delayed": ["in_transit", "cancelled"],
+        "delayed": ["in_transit", "delivered", "cancelled"],
         "delivered": [],
         "cancelled": []
     }
 
     current_status = shipment.status
 
-    if new_status not in allowed_transitions[current_status]:
+    if new_status not in allowed_transitions.get(current_status, []):
         raise ValueError(
             f"Cannot change shipment status from "
             f"{current_status} to {new_status}"
@@ -269,7 +269,6 @@ def update_shipment_status(
         shipment.status = new_status
         db.add(history)
 
-        # Get the driver assigned to this shipment.
         assigned_trip = (
             db.query(Trip)
             .filter(Trip.shipment_id == shipment.shipment_id)
@@ -335,15 +334,12 @@ def update_shipment_eta(
 ):
     old_eta = shipment.estimated_delivery_at
 
-    # Do not create a notification if the ETA has not changed.
     if old_eta == new_eta:
         return shipment
 
     try:
         shipment.estimated_delivery_at = new_eta
 
-        # Find the currently assigned driver, if a trip is active
-        # or scheduled.
         assigned_trip = (
             db.query(Trip)
             .filter(
@@ -497,7 +493,10 @@ def reassign_trip_driver(
             ),
             entity_type="trip",
             entity_id=trip.trip_id,
-            event_key=f"trip-{trip.trip_id}-reassignment-{uuid.uuid4().hex}"
+            event_key=(
+                f"trip-{trip.trip_id}-reassignment-"
+                f"{uuid.uuid4().hex}"
+            )
         )
 
         db.commit()
@@ -515,8 +514,6 @@ def create_trip(
     trip_data,
     created_by_user_id: int
 ):
-
-    # 1. Check whether the shipment exists.
     shipment = (
         db.query(Shipment)
         .filter(
@@ -533,7 +530,6 @@ def create_trip(
             "This shipment is not available for a new trip"
         )
 
-    # 2. Check whether the vehicle exists.
     vehicle = (
         db.query(Vehicle)
         .filter(
@@ -548,7 +544,6 @@ def create_trip(
     if vehicle.current_status != "available":
         raise ValueError("Selected vehicle is not available")
 
-    # 3. Check whether the selected user is an active driver.
     driver = (
         db.query(User)
         .filter(
@@ -566,7 +561,6 @@ def create_trip(
     if not driver.is_active:
         raise ValueError("Selected driver account is inactive")
 
-    # 4. Check for overlapping trips.
     active_statuses = ["scheduled", "in_progress"]
 
     overlapping_vehicle_trip = (
@@ -601,7 +595,6 @@ def create_trip(
             "Driver is already assigned to another trip during this time"
         )
 
-    # 5. Check for overlapping maintenance schedules.
     overlapping_maintenance = (
         db.query(Maintenance)
         .filter(
@@ -618,7 +611,6 @@ def create_trip(
             "Vehicle has scheduled or ongoing maintenance during this trip"
         )
 
-    # 6. Create the trip and update shipment status together.
     new_trip = Trip(
         shipment_id=trip_data.shipment_id,
         vehicle_id=trip_data.vehicle_id,
@@ -657,8 +649,6 @@ def create_trip(
             title="New trip assigned",
             message=(
                 f"You have been assigned trip #{new_trip.trip_id}."
-                if recipient_ids
-                else ""
             ),
             entity_type="trip",
             entity_id=new_trip.trip_id,
@@ -680,7 +670,8 @@ def create_trip(
 def update_trip_status(
     db: Session,
     trip: Trip,
-    new_status: str
+    new_status: str,
+    changed_by_user_id: int | None = None
 ):
     allowed_transitions = {
         "scheduled": ["in_progress", "cancelled"],
@@ -709,6 +700,14 @@ def update_trip_status(
             .filter(User.user_id == trip.driver_id)
             .first()
         )
+
+        actor_id = (
+            changed_by_user_id
+            if changed_by_user_id is not None
+            else trip.created_by_user_id
+        )
+
+        shipment_released = None
 
         if new_status == "in_progress":
 
@@ -774,15 +773,55 @@ def update_trip_status(
 
         elif new_status == "cancelled":
 
+            # If an in-progress trip is cancelled, stop the trip
+            # and release its vehicle.
             if current_status == "in_progress":
                 trip.actual_end = datetime.now(timezone.utc)
 
                 if vehicle and vehicle.current_status == "on_trip":
                     vehicle.current_status = "available"
 
+            # Release the shipment for BOTH scheduled and
+            # in-progress trip cancellations.
+            shipment = (
+                db.query(Shipment)
+                .filter(
+                    Shipment.shipment_id == trip.shipment_id
+                )
+                .first()
+            )
+
+            # Only active shipment statuses can be released.
+            # Delivered and independently cancelled shipments
+            # must not be reopened.
+            releasable_statuses = [
+                "assigned",
+                "in_transit",
+                "delayed"
+            ]
+
+            if shipment and shipment.status in releasable_statuses:
+                previous_shipment_status = shipment.status
+                shipment.status = "created"
+
+                shipment_history = ShipmentTrackingHistory(
+                    shipment_id=shipment.shipment_id,
+                    previous_status=previous_shipment_status,
+                    new_status="created",
+                    changed_by_user_id=actor_id,
+                    remarks=(
+                        f"Shipment released from status "
+                        f"'{previous_shipment_status}' because "
+                        f"trip #{trip.trip_id} was cancelled. "
+                        f"Shipment is available for rescheduling."
+                    )
+                )
+
+                db.add(shipment_history)
+                shipment_released = shipment
+
         trip.status = new_status
 
-        # Notify active general roles and the assigned active driver.
         notification_details = {
             "in_progress": (
                 "Trip started",
@@ -816,8 +855,36 @@ def update_trip_status(
             event_key=f"trip-{trip.trip_id}-status-{new_status}"
         )
 
+        if shipment_released:
+            shipment_recipients = get_notification_recipients(
+                db,
+                [trip.driver_id]
+            )
+
+            db.flush()
+
+            add_event_notifications(
+                db=db,
+                recipient_ids=shipment_recipients,
+                notification_type="shipment_status",
+                title="Shipment available for reassignment",
+                message=(
+                    f"Shipment #{shipment_released.shipment_id} "
+                    f"is available for a new trip because "
+                    f"trip #{trip.trip_id} was cancelled."
+                ),
+                entity_type="shipment",
+                entity_id=shipment_released.shipment_id,
+                event_key=(
+                    f"shipment-released-trip-{trip.trip_id}"
+                )
+            )
+
         db.commit()
         db.refresh(trip)
+
+        if shipment_released:
+            db.refresh(shipment_released)
 
         return trip
 

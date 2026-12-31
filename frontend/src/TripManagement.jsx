@@ -1,5 +1,5 @@
-import { formatDisplayLabel } from "./formatDisplayLabel";
 
+import { formatDisplayLabel } from "./formatDisplayLabel";
 import { useEffect, useState } from "react";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
@@ -340,10 +340,25 @@ function TripManagement() {
     return driver ? driver.full_name : `Driver #${id}`;
   }
 
+  // Indian date format with 12-hour time and Asia/Kolkata timezone.
   function formatDate(value) {
     if (!value) return "Not available";
 
-    return new Date(value).toLocaleString();
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+      return "Invalid date";
+    }
+
+    return date.toLocaleString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    });
   }
 
   function renderStatusActions(trip) {

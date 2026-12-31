@@ -1,3 +1,4 @@
+
 import { useEffect, useState, useRef } from "react";
 import {
   MapContainer,
@@ -31,6 +32,27 @@ const TRAFFIC_FACTORS = {
   Heavy: 1.5,
 };
 
+// Format dates using Indian date and time conventions.
+function formatDateTime(value) {
+  if (!value) return "Not available";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "Invalid date";
+  }
+
+  return date.toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  });
+}
+
 function FitMap({ locations }) {
   const map = useMap();
 
@@ -59,25 +81,70 @@ function createSimulationPoints(routeCoordinates, maxPoints = 60) {
   return points;
 }
 
-async function findLocation(address) {
-  const response = await fetch(
-    `https://photon.komoot.io/api/?q=${encodeURIComponent(
-      address + ", India"
-    )}&limit=1`
-  );
+// Fetch JSON with a timeout so an unavailable external service
+// cannot leave the map loading forever.
+async function fetchJsonWithTimeout(url, timeoutMs = 15000) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
-  if (!response.ok) {
-    throw new Error("Unable to find the location.");
+  try {
+    const response = await fetch(url, {
+      signal: controller.signal,
+    });
+
+    if (!response.ok) {
+      throw new Error(`Request failed with status ${response.status}.`);
+    }
+
+    return await response.json();
+  } catch (err) {
+    if (err.name === "AbortError") {
+      throw new Error(
+        "The map service took too long to respond. Please try again."
+      );
+    }
+
+    throw err;
+  } finally {
+    clearTimeout(timeoutId);
   }
+}
 
-  const data = await response.json();
+async function findLocation(address) {
+  const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(
+    address + ", India"
+  )}&limit=1`;
+
+  let data;
+
+  try {
+    data = await fetchJsonWithTimeout(url, 15000);
+  } catch (err) {
+    throw new Error(
+      `Could not search for "${address}": ${err.message}`
+    );
+  }
 
   if (!data.features || data.features.length === 0) {
-    throw new Error(`Location not found: ${address}`);
+    throw new Error(
+      `Location not found: ${address}. Please use a more specific address.`
+    );
   }
 
-  const [longitude, latitude] =
-    data.features[0].geometry.coordinates;
+  const coordinates = data.features[0]?.geometry?.coordinates;
+
+  if (
+    !Array.isArray(coordinates) ||
+    coordinates.length < 2 ||
+    !Number.isFinite(coordinates[0]) ||
+    !Number.isFinite(coordinates[1])
+  ) {
+    throw new Error(
+      `The location service returned invalid coordinates for: ${address}`
+    );
+  }
+
+  const [longitude, latitude] = coordinates;
 
   return [latitude, longitude];
 }
@@ -133,15 +200,20 @@ function ShipmentMap({
 
         setLocations([pickup, delivery]);
 
-        const routeResponse = await fetch(
-          `https://router.project-osrm.org/route/v1/driving/${pickup[1]},${pickup[0]};${delivery[1]},${delivery[0]}?alternatives=true&overview=full&geometries=geojson`
-        );
+        const routeUrl =
+          `https://router.project-osrm.org/route/v1/driving/` +
+          `${pickup[1]},${pickup[0]};${delivery[1]},${delivery[0]}` +
+          `?alternatives=true&overview=full&geometries=geojson`;
 
-        if (!routeResponse.ok) {
-          throw new Error("Unable to calculate routes.");
+        let routeData;
+
+        try {
+          routeData = await fetchJsonWithTimeout(routeUrl, 20000);
+        } catch (err) {
+          throw new Error(
+            `Could not calculate the driving route: ${err.message}`
+          );
         }
-
-        const routeData = await routeResponse.json();
 
         if (
           routeData.code !== "Ok" ||
@@ -210,6 +282,7 @@ function ShipmentMap({
         "WebSocket connected for shipment:",
         shipmentId
       );
+
       setSocketConnected(true);
     };
 
@@ -330,7 +403,14 @@ function ShipmentMap({
   }
 
   if (locations.length === 0) {
-    return <p className="shipment-map-error">{error}</p>;
+    return (
+      <div className="shipment-map-error" role="alert">
+        <p>{error || "Unable to load the shipment map."}</p>
+        <p>
+          Please check your internet connection and try opening this page again.
+        </p>
+      </div>
+    );
   }
 
   const trafficMultiplier = TRAFFIC_FACTORS[trafficCondition];
@@ -425,7 +505,11 @@ function ShipmentMap({
 
   return (
     <div className="shipment-map-section">
-      <h4>{mode === "tracking" ? "Live GPS Tracking" : "Shipment Route Optimization"}</h4>
+      <h4>
+        {mode === "tracking"
+          ? "Live GPS Tracking"
+          : "Shipment Route Optimization"}
+      </h4>
 
       {error && (
         <p className="shipment-map-error">{error}</p>
@@ -530,7 +614,9 @@ function ShipmentMap({
               </div>
 
               <div>
-                <span>Estimated Travel Time ({trafficCondition})</span>
+                <span>
+                  Estimated Travel Time ({trafficCondition})
+                </span>
                 <strong>
                   {Math.floor(getAdjustedDuration(selectedRoute) / 60)} hr{" "}
                   {getAdjustedDuration(selectedRoute) % 60} min
@@ -545,14 +631,14 @@ function ShipmentMap({
           <div className="shipment-map-info">
             <div>
               <span>Departure Time</span>
-              <strong>{departureTime.toLocaleString()}</strong>
+              <strong>{formatDateTime(departureTime)}</strong>
             </div>
 
             <div>
               <span>Calculated Estimated Delivery</span>
               <strong>
                 {previewETA
-                  ? previewETA.toLocaleString()
+                  ? formatDateTime(previewETA)
                   : "Waiting for route..."}
               </strong>
             </div>
